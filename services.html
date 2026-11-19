@@ -375,7 +375,7 @@
                     <div class="col-md-8 offset-md-2">
                         <p class="text-center">We offer a wide range of professional services to meet your needs.</p>
                         <!-- Modal Trigger Buttons -->
-                        <div class="text-center mt-4">
+                        <div class="text-center mt-4" id="service-modal-buttons">
                             <button class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#fixedModal">
                                 Fixed Position Modal
                             </button>
@@ -393,9 +393,6 @@
                             </button>
                             <button class="btn btn-dark m-2" onclick="navigateToSPA()">
                                 SPA Navigation
-                            </button>
-                            <button class="btn btn-outline-primary m-2" id="delayed-service-button" hidden>
-                                Delayed Button
                             </button>
                         </div>
                     </div>
@@ -1016,8 +1013,14 @@
             }
 
             setTimeout(function () {
-                var delayedButton = document.getElementById('delayed-service-button');
-                if (delayedButton) delayedButton.hidden = false;
+                if (document.getElementById('delayed-service-button')) return;
+                var delayedButton = document.createElement('button');
+                delayedButton.id = 'delayed-service-button';
+                delayedButton.type = 'button';
+                delayedButton.className = 'btn btn-outline-primary m-2';
+                delayedButton.textContent = 'Delayed Button';
+                var buttonRow = document.getElementById('service-modal-buttons');
+                if (buttonRow) buttonRow.appendChild(delayedButton);
             }, 10000);
         });
     </script>
