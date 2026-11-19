@@ -394,6 +394,9 @@
                             <button class="btn btn-dark m-2" onclick="navigateToSPA()">
                                 SPA Navigation
                             </button>
+                            <button class="btn btn-outline-primary m-2" id="delayed-service-button" hidden>
+                                Delayed Button
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -1011,6 +1014,11 @@
             if (window.location.pathname.includes('spa-navigation')) {
                 navigateToSPA();
             }
+
+            setTimeout(function () {
+                var delayedButton = document.getElementById('delayed-service-button');
+                if (delayedButton) delayedButton.hidden = false;
+            }, 10000);
         });
     </script>
 </body>
