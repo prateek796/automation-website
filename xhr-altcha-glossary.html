@@ -9,7 +9,7 @@
     <script type="module" src="https://cdn.jsdelivr.net/npm/altcha@1.4.1/dist/altcha.min.js"></script>
     <style>
         body { background: #f6f4ef; color: #1c1a17; }
-        .layout { display: grid; grid-template-columns: 280px 1fr 340px; gap: 20px; padding: 24px; }
+        .layout { display: grid; grid-template-columns: 300px 1fr 340px; gap: 20px; padding: 24px; }
         .panel { background: #fff; border: 1px solid #e4ddd2; border-radius: 12px; padding: 16px 18px; }
         h1 { font-size: 22px; margin: 0 0 8px; }
         h2 { font-size: 16px; margin: 0 0 10px; }
@@ -203,21 +203,47 @@
     }
       }
       window.startVwoSmartCode = startVwoSmartCode;
-      if (new URLSearchParams(window.location.search).get('case') !== 'altcha-first') {
+      var earlyCase = new URLSearchParams(window.location.search).get('case') || 'vwo-first';
+      if (earlyCase === 'vwo-first') {
         startVwoSmartCode();
       }
     </script>
     <!-- End VWO Async SmartCode -->
 </head>
 <body>
+    <nav class="navbar" style="background-color: #000000; padding: 10px 20px; position: sticky; top: 0; z-index: 1030;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; max-width: 100%; flex-wrap: wrap; gap: 8px;">
+            <a class="navbar-brand" href="index.html" style="color: #ffffff; font-size: 24px;" onclick="return preserveQueryParams(this)">Atlas</a>
+            <div style="display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end;">
+                <a href="index.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Home</a>
+                <a href="cars_page.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Cars</a>
+                <a href="products.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Products</a>
+                <a href="services.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Services</a>
+                <a href="adopted-style-sheets-static.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Adopted StyleSheets</a>
+                <a href="adopted-style-sheets-document-shadow.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Doc &amp; Shadow</a>
+                <a href="adopted-style-sheets-shadow.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Shadow DOM</a>
+                <a href="adopted-style-sheets-edge-cases.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Edge Cases</a>
+                <a href="adopted-style-sheets-rule-mutations.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Rule Mutations</a>
+                <a href="mutation-observer-attributes.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Mutation Observer</a>
+                <a href="xhr-altcha-glossary.html" class="btn btn-light" onclick="return preserveQueryParams(this)">XHR / ALTCHA</a>
+            </div>
+        </div>
+    </nav>
     <div class="layout">
         <aside class="panel">
-            <h2>Test against VWO</h2>
+            <h2>Cases</h2>
             <a class="case-link" data-case="vwo-first" href="?case=vwo-first">1. VWO already running, then ALTCHA</a>
             <a class="case-link" data-case="altcha-first" href="?case=altcha-first">2. ALTCHA first, then VWO</a>
-            <p style="margin-top:16px">Open this page on the site with the same <code>?id=</code> you use everywhere. Case 1 is the normal visit: SmartCode is already running. Case 2 is the customer failure: ALTCHA wraps <code>send</code> before SmartCode starts.</p>
-            <p>Hover <strong>APL</strong>. The link turns brown either way. The popup opens only if the glossary request actually leaves.</p>
-            <p>Add <code>&amp;dev</code>, <code>&amp;prod</code>, or <code>&amp;la5</code> to test that SmartCode build. Status codes and dedupe are covered by the SmartCode unit test, not by this page.</p>
+            <a class="case-link" data-case="altcha" href="?case=altcha">3. ALTCHA only</a>
+            <a class="case-link" data-case="legacy" href="?case=legacy">4. ALTCHA, then send wrap</a>
+            <a class="case-link" data-case="legacy-first" href="?case=legacy-first">5. Send wrap, then ALTCHA</a>
+            <a class="case-link" data-case="observer" href="?case=observer">6. ALTCHA, then PerformanceObserver</a>
+            <a class="case-link" data-case="constructor" href="?case=constructor">7. ALTCHA, then constructor fallback</a>
+            <a class="case-link" data-case="constructor-first" href="?case=constructor-first">8. Constructor fallback, then ALTCHA</a>
+            <a class="case-link" data-case="statuses" href="?case=statuses">9. Status, dedupe, and filters</a>
+            <a class="case-link" data-case="status0" href="?case=status0">10. Status 0 network failure</a>
+            <p style="margin-top:16px">Every glossary case opens the popup. ALTCHA saves the native <code>send</code> and always calls it, including after SmartCode or another wrap replaces <code>prototype.send</code>.</p>
+            <p>Cases 1 and 2 run the real SmartCode for this <code>?id=</code>. Cases 6 to 10 run the capture change on this page. Add <code>&amp;dev</code>, <code>&amp;prod</code>, or <code>&amp;la5</code> to pick a SmartCode build.</p>
             <p><a id="home-link" href="index.html">Back to home</a></p>
         </aside>
 
@@ -234,7 +260,7 @@
                 <p id="glossary-body" style="margin:6px 0 0"></p>
             </div>
             <h2 style="margin-top:22px">ALTCHA widget</h2>
-            <p>The widget is the public ALTCHA component. The hook beside it is the WordPress interceptor: it saves the native <code>send</code> and replaces <code>XMLHttpRequest.prototype.send</code>. The glossary call is a GET to <code>glossary-apl.json</code> with the same <code>action</code> and <code>term</code> query that <code>admin-ajax.php</code> receives.</p>
+            <p>The widget is the public ALTCHA component. The hook beside it is the WordPress interceptor: it saves the native <code>send</code> at install time and calls that saved function even if SmartCode later replaces <code>XMLHttpRequest.prototype.send</code>. The glossary call is a GET to <code>glossary-apl.json</code> with the same <code>action</code> and <code>term</code> query that <code>admin-ajax.php</code> receives.</p>
             <altcha-widget auto="off" challengeurl="glossary-apl.json"></altcha-widget>
             <p style="margin-top:18px"><button id="hover-again" class="btn btn-dark" type="button">Hover APL again</button></p>
         </main>
@@ -243,18 +269,24 @@
             <h2>Result</h2>
             <p id="summary"></p>
             <ul class="checks" id="checks"></ul>
-            <h2 style="margin-top:16px">What VWO did to XHR</h2>
-            <div id="events">Waiting for SmartCode…</div>
+            <h2 style="margin-top:16px">Captured XHR</h2>
+            <div id="events">Waiting…</div>
         </aside>
     </div>
 
+    <script src="js/xhr-capture.js"></script>
     <script>
         (function () {
             var params = new URLSearchParams(location.search);
-            var testCase = params.get('case') === 'altcha-first' ? 'altcha-first' : 'vwo-first';
+            var knownCases = [
+                'vwo-first', 'altcha-first', 'altcha', 'legacy', 'legacy-first',
+                'observer', 'constructor', 'constructor-first', 'statuses', 'status0'
+            ];
+            var testCase = params.get('case') || 'vwo-first';
+            if (knownCases.indexOf(testCase) === -1) testCase = 'vwo-first';
+            var events = [];
             var checks = [];
             var altchaSend = null;
-            var sendBeforeAltcha = XMLHttpRequest.prototype.send;
             var ctorBeforeAltcha = window.XMLHttpRequest;
 
             document.querySelectorAll('.case-link').forEach(function (link) {
@@ -290,12 +322,6 @@
                 }
 
                 function send(body) {
-                    var url = String(this._url || '');
-                    var gated = url.indexOf('glossary-apl.json') !== -1 || url.indexOf('admin-ajax.php') !== -1;
-                    if (!url || (gated && XMLHttpRequest.prototype.send !== send)) {
-                        window.__altchaBlocked = (window.__altchaBlocked || 0) + 1;
-                        return;
-                    }
                     return savedSend.apply(this, arguments);
                 }
 
@@ -304,6 +330,38 @@
                 XMLHttpRequest.prototype.send = send;
                 XMLHttpRequest.prototype.__altchaSend = send;
                 altchaSend = send;
+            }
+
+            window.preserveQueryParams = function (link) {
+                var currentParams = new URLSearchParams(window.location.search);
+                var href = link.getAttribute('href');
+                var newUrl = new URL(href, window.location.href);
+                currentParams.forEach(function (value, key) {
+                    if (key !== 'case' && !newUrl.searchParams.has(key)) newUrl.searchParams.set(key, value);
+                });
+                window.location.href = newUrl.toString();
+                return false;
+            };
+
+            function logEvent(event) {
+                events.push(event);
+                document.getElementById('events').textContent = events.map(function (item) {
+                    return JSON.stringify(item);
+                }).join('\n');
+            }
+
+            function installLegacySendWrap() {
+                var previousSend = XMLHttpRequest.prototype.send;
+                XMLHttpRequest.prototype.send = function (body) {
+                    window.__legacyWrapped = true;
+                    return previousSend.apply(this, arguments);
+                };
+            }
+
+            function startCapture(forceConstructor) {
+                if (forceConstructor) window.PerformanceObserver = undefined;
+                XhrCapture.startXhrCapture(logEvent);
+                XhrCapture.startXhrCapture(logEvent);
             }
 
             function vwoScriptNames() {
@@ -319,12 +377,17 @@
                 var stableFor = 0;
                 var waited = 0;
                 var timer = window.setInterval(function () {
-                    var count = vwoScriptNames().length;
+                    var names = vwoScriptNames();
+                    var count = names.length;
+                    var captureLoaded = names.some(function (name) {
+                        return name.indexOf('/nc-') !== -1;
+                    });
                     waited += 200;
                     if (count > 0 && count === lastCount) stableFor += 200;
                     else stableFor = 0;
                     lastCount = count;
-                    if ((count > 0 && stableFor >= 800) || waited >= 5000) {
+                    var quiet = count > 0 && stableFor >= 1500;
+                    if ((quiet && (captureLoaded || waited >= 6000)) || waited >= 10000) {
                         window.clearInterval(timer);
                         done(count > 0);
                     }
@@ -365,14 +428,13 @@
                 checks.push({ name: name, ok: !!ok, detail: detail || '' });
             }
 
-            function finish(title, status) {
+            function finish(title) {
                 document.getElementById('case-title').textContent = title;
                 var summary = document.getElementById('summary');
                 var failed = checks.filter(function (item) { return !item.ok; });
-                summary.textContent = status === 'bug'
-                    ? 'Customer bug reproduced'
-                    : (failed.length ? failed.length + ' failed' : 'Popup opened with VWO running');
-                summary.className = status === 'pass' ? 'pass' : 'fail';
+                var status = failed.length ? 'fail' : 'pass';
+                summary.textContent = failed.length ? failed.length + ' failed' : 'All checks passed';
+                summary.className = status;
                 document.getElementById('checks').innerHTML = checks.map(function (item) {
                     return '<li class="' + (item.ok ? 'pass' : 'fail') + '">' +
                         (item.ok ? 'Pass' : 'Fail') + ' — ' + item.name +
@@ -382,70 +444,208 @@
                 document.body.setAttribute('data-status', status);
             }
 
+            function popupOpen() {
+                return document.getElementById('glossary-popup').hidden === false;
+            }
+
+            function sendStillAltcha() {
+                return XMLHttpRequest.prototype.send === altchaSend;
+            }
+
+            function glossaryCaptured() {
+                return events.some(function (event) {
+                    return event.phase === 'complete' && event.st === 200 && event.u.indexOf('action=cmtt_get_tooltip') !== -1;
+                });
+            }
+
             document.getElementById('apl').addEventListener('mouseenter', hoverGlossary);
             document.getElementById('hover-again').addEventListener('click', hoverGlossary);
             document.getElementById('apl').addEventListener('click', function (event) { event.preventDefault(); });
 
-            function report(vwoLoaded) {
+            function reportVwo(vwoLoaded, title) {
                 var names = vwoScriptNames();
-                var vwoReplacedSend = XMLHttpRequest.prototype.send !== sendBeforeAltcha && XMLHttpRequest.prototype.send !== altchaSend;
-                var vwoReplacedCtor = window.XMLHttpRequest !== ctorBeforeAltcha;
+                var popupOpened = popupOpen();
+                var requestLeft = requestSeen();
                 document.getElementById('events').textContent = [
                     'VWO scripts:',
                     names.length ? names.join('\n') : '(none)',
                     '',
-                    'prototype.send is still ALTCHA: ' + (XMLHttpRequest.prototype.send === altchaSend),
-                    'VWO replaced XMLHttpRequest constructor: ' + vwoReplacedCtor,
-                    'ALTCHA blocked the glossary send: ' + (window.__altchaBlocked || 0)
+                    'VWO replaced prototype.send: ' + (XMLHttpRequest.prototype.send !== altchaSend),
+                    'VWO replaced XMLHttpRequest constructor: ' + (window.XMLHttpRequest !== ctorBeforeAltcha),
+                    'glossary request left: ' + requestLeft,
+                    'popup opened: ' + popupOpened
                 ].join('\n');
-
                 check('VWO SmartCode loaded a script', vwoLoaded, names[0] || 'no VWO request');
                 check('link turned brown', document.getElementById('apl').classList.contains('is-hot'));
-
-                if (testCase === 'vwo-first') {
-                    check('glossary request left the page', requestSeen());
-                    check('popup opened while VWO was already running', document.getElementById('glossary-popup').hidden === false);
-                    finish(
-                        'VWO SmartCode started in the head, then ALTCHA wrapped send. This is a normal visit.',
-                        requestSeen() && !document.getElementById('glossary-popup').hidden ? 'pass' : 'fail'
-                    );
-                    return;
-                }
-
-                var popupOpened = document.getElementById('glossary-popup').hidden === false;
-                var sendStillAltcha = XMLHttpRequest.prototype.send === altchaSend;
-                check('ALTCHA wrapped send before VWO started', !!altchaSend);
-                check(
-                    sendStillAltcha ? 'VWO left prototype.send alone' : 'VWO replaced prototype.send',
-                    true,
-                    sendStillAltcha ? 'fixed SmartCode' : 'old SmartCode'
-                );
-                check(popupOpened ? 'popup opened' : 'popup stayed closed', true);
-                check(requestSeen() ? 'glossary request left the page' : 'glossary request did not leave', true);
-                finish(
-                    popupOpened
-                        ? 'ALTCHA ran first and the popup still opened. The SmartCode on this URL is not breaking the glossary request.'
-                        : 'ALTCHA ran first and the popup stayed closed. The SmartCode on this URL still breaks the glossary request.',
-                    popupOpened ? 'pass' : 'bug'
-                );
+                check('glossary request left the page', requestLeft);
+                check('popup opened', popupOpened);
+                finish(title);
             }
 
-            function afterReady(vwoLoaded) {
-                hoverGlossary();
-                window.setTimeout(function () { report(vwoLoaded); }, 500);
+            function afterGlossary(title, extra) {
+                window.setTimeout(function () {
+                    if (extra) extra();
+                    check('link turned brown', document.getElementById('apl').classList.contains('is-hot'));
+                    check('glossary request left the page', requestSeen());
+                    check('popup opened', popupOpen());
+                    finish(title);
+                }, 500);
+            }
+
+            var titles = {
+                'vwo-first': 'SmartCode was already running, then ALTCHA. The popup opens.',
+                'altcha-first': 'ALTCHA wrapped send first, then SmartCode loaded. The popup opens.',
+                altcha: 'ALTCHA loaded alone. The popup opens.',
+                legacy: 'ALTCHA loaded first, then a send wrap that still calls the saved send. The popup opens.',
+                'legacy-first': 'The send wrap loaded first, then ALTCHA. The popup opens.',
+                observer: 'ALTCHA loaded first, then PerformanceObserver. prototype.send stays ALTCHA, the popup opens, and the observer records the XHR.',
+                constructor: 'The constructor fallback records the XHR and leaves prototype.send alone. The popup opens.',
+                'constructor-first': 'The constructor fallback loaded before ALTCHA. The popup still opens.',
+                statuses: 'Status helpers, dedupe, blocked URLs, and a second startXhrCapture.',
+                status0: 'A request that never receives an HTTP status is reported as phase error.'
+            };
+
+            if (testCase === 'statuses') {
+                check('status 0 is a failure', XhrCapture.isFailedHttpStatus(0) === true);
+                check('undefined is not a failure', XhrCapture.isFailedHttpStatus(undefined) === false);
+                check('404 is not a transport failure', XhrCapture.isFailedHttpStatus(404) === false);
+                check('200 is not a transport failure', XhrCapture.isFailedHttpStatus(200) === false);
+                check('404 is not ok', XhrCapture.isSuccessfulHttpStatus(404) === false);
+                check('200 is ok', XhrCapture.isSuccessfulHttpStatus(200) === true);
+                check('missing status resolves to 0', XhrCapture.resolveHttpStatus(undefined) === 0);
+                check('blocked url is ignored', XhrCapture.isUrlAllowed('https://example.test/blocked-url') === false);
+
+                var direct = [];
+                XhrCapture.emitXhrResult(function (event) { direct.push(event); }, { t: 1, m: 'GET', u: '/admin-ajax.php', du: 4 }, true, false, 0);
+                XhrCapture.emitXhrResult(function (event) { direct.push(event); }, { t: 2, m: 'GET', u: '/ok', du: 5 }, false, true, 200, { 'content-type': 'application/json' });
+                check('failed emit is phase error', direct[0] && direct[0].phase === 'error' && direct[0].st === 0 && direct[0].err === 'Network request failed');
+                check('complete emit keeps headers', direct[1] && direct[1].phase === 'complete' && direct[1].ok === true && direct[1].rs.h['content-type'] === 'application/json');
+
+                var duped = [];
+                var fake = {
+                    initiatorType: 'xmlhttprequest',
+                    name: location.origin + '/glossary-apl.json?dup=1',
+                    startTime: 5,
+                    responseEnd: 50,
+                    duration: 3,
+                    responseStatus: 200
+                };
+                var ignored = { initiatorType: 'script', name: location.origin + '/js/xhr-capture.js', startTime: 1, responseEnd: 20, duration: 1, responseStatus: 200 };
+                var early = { initiatorType: 'xmlhttprequest', name: location.origin + '/old.json', startTime: 1, responseEnd: 2, duration: 1, responseStatus: 200 };
+                XhrCapture.emitResourceEntries([ignored, early, fake, fake], 10, function (event) { duped.push(event); });
+                check('script entries and early entries are ignored', duped.length === 1);
+                check('duplicate resource key emits once', duped.length === 1 && duped[0].u.indexOf('dup=1') !== -1 && duped[0].st === 200);
+
+                startCapture(false);
+                var okXhr = new XMLHttpRequest();
+                okXhr.open('GET', 'glossary-apl.json?probe=200');
+                okXhr.send();
+                var missing = new XMLHttpRequest();
+                missing.open('GET', 'missing-glossary.json');
+                missing.send();
+                var blocked = new XMLHttpRequest();
+                blocked.open('GET', 'glossary-apl.json?blocked-url=1');
+                blocked.send();
+                window.setTimeout(function () {
+                    var urls = events.map(function (event) { return event.u; }).join(' ');
+                    check('200 probe was captured', urls.indexOf('probe=200') !== -1);
+                    check('404 is complete rather than a transport error', events.some(function (event) {
+                        return event.u.indexOf('missing-glossary.json') !== -1 && event.phase === 'complete' && event.ok === false && event.st === 404;
+                    }));
+                    check('blocked url was not captured', urls.indexOf('blocked-url') === -1);
+                    check('second start did not add a second event for the probe', events.filter(function (event) {
+                        return event.u.indexOf('probe=200') !== -1;
+                    }).length === 1);
+                    finish(titles.statuses);
+                }, 700);
+                return;
+            }
+
+            if (testCase === 'status0') {
+                startCapture(true);
+                var failedXhr = new XMLHttpRequest();
+                failedXhr.open('GET', 'http://127.0.0.1:9/no-server');
+                failedXhr.send();
+                window.setTimeout(function () {
+                    check('constructor fallback is installed', Function.prototype.toString.call(XMLHttpRequest).indexOf('[native code]') === -1);
+                    check('status 0 emits phase error', events.some(function (event) {
+                        return event.phase === 'error' && event.st === 0 && event.err === 'Network request failed';
+                    }));
+                    finish(titles.status0);
+                }, 700);
+                return;
+            }
+
+            if (testCase === 'vwo-first') {
+                whenVwoSettles(function (vwoLoaded) {
+                    ctorBeforeAltcha = window.XMLHttpRequest;
+                    installAltcha();
+                    hoverGlossary();
+                    window.setTimeout(function () { reportVwo(vwoLoaded, titles['vwo-first']); }, 500);
+                });
+                return;
             }
 
             if (testCase === 'altcha-first') {
                 installAltcha();
-                sendBeforeAltcha = XMLHttpRequest.prototype.send;
                 window.startVwoSmartCode();
-                whenVwoSettles(afterReady);
-            } else {
                 whenVwoSettles(function (vwoLoaded) {
-                    sendBeforeAltcha = XMLHttpRequest.prototype.send;
-                    ctorBeforeAltcha = window.XMLHttpRequest;
-                    installAltcha();
-                    afterReady(vwoLoaded);
+                    hoverGlossary();
+                    window.setTimeout(function () { reportVwo(vwoLoaded, titles['altcha-first']); }, 500);
+                });
+                return;
+            }
+
+            if (testCase === 'legacy-first') installLegacySendWrap();
+            if (testCase === 'constructor-first') startCapture(true);
+            installAltcha();
+            if (testCase === 'legacy') installLegacySendWrap();
+            if (testCase === 'observer') startCapture(false);
+            if (testCase === 'constructor') startCapture(true);
+            hoverGlossary();
+
+            if (testCase === 'altcha') {
+                afterGlossary(titles.altcha, function () {
+                    check('prototype.send is still ALTCHA', sendStillAltcha());
+                });
+                return;
+            }
+            if (testCase === 'legacy') {
+                afterGlossary(titles.legacy, function () {
+                    check('send wrap called through to ALTCHA', window.__legacyWrapped === true);
+                });
+                return;
+            }
+            if (testCase === 'legacy-first') {
+                afterGlossary(titles['legacy-first'], function () {
+                    check('ALTCHA owns prototype.send', sendStillAltcha());
+                });
+                return;
+            }
+            if (testCase === 'observer') {
+                afterGlossary(titles.observer, function () {
+                    check('XMLHttpRequest constructor stayed native', Function.prototype.toString.call(XMLHttpRequest).indexOf('[native code]') !== -1);
+                    check('prototype.send is still ALTCHA', sendStillAltcha());
+                    check('observer recorded the glossary request', glossaryCaptured());
+                });
+                return;
+            }
+            if (testCase === 'constructor') {
+                afterGlossary(titles.constructor, function () {
+                    check('constructor was wrapped', Function.prototype.toString.call(XMLHttpRequest).indexOf('[native code]') === -1);
+                    check('DONE constant survived the wrap', XMLHttpRequest.DONE === 4);
+                    check('new xhr is still an XMLHttpRequest', new XMLHttpRequest() instanceof XMLHttpRequest);
+                    check('prototype.send is still ALTCHA', sendStillAltcha());
+                    check('instance listener recorded method and status', events.some(function (event) {
+                        return event.phase === 'complete' && event.m === 'GET' && event.st === 200;
+                    }));
+                });
+                return;
+            }
+            if (testCase === 'constructor-first') {
+                afterGlossary(titles['constructor-first'], function () {
+                    check('constructor was wrapped', Function.prototype.toString.call(XMLHttpRequest).indexOf('[native code]') === -1);
+                    check('ALTCHA owns prototype.send', sendStillAltcha());
                 });
             }
         })();

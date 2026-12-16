@@ -273,10 +273,10 @@
 
   <body>
     <!-- Navigation Bar -->
-    <nav class="navbar fixed-top" style="background-color: #000000; padding: 10px 20px;">
-        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+    <nav class="navbar" style="background-color: #000000; padding: 10px 20px; position: sticky; top: 0; z-index: 1030;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; max-width: 100%; flex-wrap: wrap; gap: 8px;">
             <a class="navbar-brand" href="index.html" style="color: #ffffff; font-size: 24px;">Atlas</a>
-            <div style="display: flex; gap: 15px; margin-left: auto;">
+            <div style="display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end;">
                 <a href="index.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Home</a>
                 <a href="cars_page.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Cars</a>
                 <a href="products.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Products</a>
@@ -292,7 +292,6 @@
         </div>
     </nav>
     <!-- Add margin-top to prevent content from hiding under navbar -->
-    <div style="margin-top: 56px;"></div>
     <!-- banner -->
     <div
       class="jumbotron jumbotron-fluid"
