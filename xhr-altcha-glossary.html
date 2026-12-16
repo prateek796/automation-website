@@ -316,8 +316,7 @@
                 }
 
                 function altchaSetHeader(name, value) {
-                    this._headers = this._headers || [];
-                    this._headers.push(String(name) + ': ' + String(value));
+                    // SmartCode keeps this._headers as an object. Do not write it.
                     return savedSetHeader.apply(this, arguments);
                 }
 
