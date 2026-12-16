@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XHR capture, ALTCHA, and glossary popup</title>
+    <link rel="icon" href="img/favicon.png" sizes="32x32" type="image/png">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/altcha@1.4.1/dist/altcha.min.js"></script>
+    <style>
+        body { background: #f6f4ef; color: #1c1a17; }
+        .layout { display: grid; grid-template-columns: 280px 1fr 340px; gap: 20px; padding: 24px; }
+        .panel { background: #fff; border: 1px solid #e4ddd2; border-radius: 12px; padding: 16px 18px; }
+        h1 { font-size: 22px; margin: 0 0 8px; }
+        h2 { font-size: 16px; margin: 0 0 10px; }
+        .case-link { display: block; margin: 6px 0; padding: 8px 10px; border-radius: 8px; background: #f3efe8; color: #1c1a17; text-decoration: none; }
+        .case-link.active { background: #1c1a17; color: #fff; }
+        .article { font-size: 18px; line-height: 1.6; }
+        .glossary-term { color: #1d4e89; text-decoration: underline; cursor: pointer; }
+        .glossary-term:hover, .glossary-term.is-hot { color: #9a3412; }
+        #glossary-popup { position: absolute; z-index: 5; width: 280px; padding: 12px 14px; background: #fffef8; border: 1px solid #d6c7a1; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+        #glossary-popup[hidden] { display: none; }
+        #events { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; white-space: pre-wrap; max-height: 280px; overflow: auto; background: #171614; color: #f5f1ea; padding: 10px; border-radius: 8px; }
+        .pass { color: #166534; }
+        .fail { color: #991b1b; }
+        .checks { list-style: none; padding: 0; margin: 0; }
+        .checks li { margin: 4px 0; }
+        @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+    </style>
+    <!-- Start VWO Async SmartCode -->
+    <script type="text/javascript" id="vwoCode">
+        // Function to get ID from URL
+        function getVWOAccountId() {
+            const params = new URLSearchParams(window.location.search);
+            const urlId = params.get('id');
+            const isSync = window.location.href.includes('sync');
+            
+            // If URL has an ID parameter, use that
+            if (urlId) {
+                return urlId;
+            }
+            // Default ID if none specified
+            return '814397';
+        }
+
+        
+      function shouldUseWingifyEdgeSmartCode() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.has('dev')) return false;
+        if (params.has('prod') || params.has('la5')) return true;
+        if (params.has('wingify')) return true;
+        for (const value of params.values()) {
+          if (value && value.indexOf('wingify.net') !== -1) return true;
+        }
+        return false;
+      }
+      function hasQueryFlag(name) {
+        return new URLSearchParams(window.location.search).has(name);
+      }
+      function getWingifyEdgeScriptUrl() {
+        var accountId = getVWOAccountId();
+        if (hasQueryFlag('prod')) {
+          return 'https://edge.wingify.net/tag/' + accountId + '.js';
+        }
+        if (hasQueryFlag('la5')) {
+          return 'https://edge.wingify.net/tags/' + accountId + '.js';
+        }
+        return 'https://edge.wingify.net/cloud-run-test/final/' + accountId + '.js';
+      }
+      function loadWingifyEdgeSmartCode() {
+        var script = document.createElement('script');
+        script.type = 'text/javascript';
+        script.src = getWingifyEdgeScriptUrl();
+        script.id = 'vwoCode';
+        script.referrerPolicy = 'no-referrer-when-downgrade';
+        document.head.appendChild(script);
+      }
+
+
+      function getDevSmartCodeScriptUrl() {
+        var accountId = getVWOAccountId();
+        if (hasQueryFlag('prod')) {
+          return 'https://dev.visualwebsiteoptimizer.com/tag/' + accountId + '.js';
+        }
+        if (hasQueryFlag('la5')) {
+          return 'https://dev.visualwebsiteoptimizer.com/tags/' + accountId + '.js';
+        }
+        return 'https://dev.visualwebsiteoptimizer.com/cloud-run-test/final/' + accountId + '.js';
+      }
+
+      function shouldUseDevSmartCode() {
+        return hasQueryFlag('dev');
+      }
+
+      function loadDevSmartCode() {
+        var script = document.createElement('script');
+        script.type = 'text/javascript';
+        script.src = getDevSmartCodeScriptUrl();
+        script.id = 'vwoCode';
+        script.referrerPolicy = 'no-referrer-when-downgrade';
+        document.head.appendChild(script);
+      }
+
+      function startVwoSmartCode() {
+        if (window.__vwoSmartCodeStarted) return;
+        window.__vwoSmartCodeStarted = true;
+      if (shouldUseDevSmartCode()) {
+        loadDevSmartCode();
+      } else if (shouldUseWingifyEdgeSmartCode()) {
+        loadWingifyEdgeSmartCode();
+      } else if (window.location.href.includes('sync')) {
+            var script = document.createElement('script');
+            script.type = 'text/javascript';
+            script.src = 'https://dev.visualwebsiteoptimizer.com/lib/' + getVWOAccountId() + '.js';
+            script.id = 'vwoCode';
+            script.referrerPolicy = 'no-referrer-when-downgrade';
+            document.head.appendChild(script);
+
+            var anotherScript = document.createElement('script');
+            anotherScript.type = 'text/javascript';
+            anotherScript.src = 'path/to/your/other/script.js';
+            document.head.appendChild(anotherScript);
+        } else {
+            window._vwo_code = window._vwo_code || (function() {
+                var account_id = getVWOAccountId(),
+                    version = 1.5,
+                    settings_tolerance = 2000,
+                    library_tolerance = 2500,
+                    use_existing_jquery = false,
+                    is_spa = 1,
+                    hide_element = "body",
+                    hide_element_style = "opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important";
+
+                var f = false,
+                    d = document,
+                    vwoCodeEl = d.querySelector("#vwoCode"),
+                    code = {
+                        use_existing_jquery: function() { return use_existing_jquery; },
+                        library_tolerance: function() { return library_tolerance; },
+                        hide_element_style: function() { return "{" + hide_element_style + "}"; },
+                        finish: function() {
+                            if (!f) {
+                                f = true;
+                                var e = d.getElementById("_vis_opt_path_hides");
+                                if (e) e.parentNode.removeChild(e);
+                            }
+                        },
+                        finished: function() { return f; },
+                        load: function(e) {
+                            var t = d.createElement("script");
+                            t.fetchPriority = "high";
+                            t.src = e;
+                            t.type = "text/javascript";
+                            t.onerror = function() { _vwo_code.finish(); };
+                            d.getElementsByTagName("head")[0].appendChild(t);
+                        },
+                        getVersion: function() { return version; },
+                        getMatchedCookies: function(e) {
+                            var t = [];
+                            if (document.cookie) { t = document.cookie.match(e) || []; }
+                            return t;
+                        },
+                        getCombinationCookie: function() {
+                            var e = code.getMatchedCookies(/(?:^|;)\s?(_vis_opt_exp_\d+_combi=[^;$]*)/gi);
+                            e = e.map(function(e) {
+                                try {
+                                    var t = decodeURIComponent(e);
+                                    if (!/_vis_opt_exp_\d+_combi=(?:\d+,?)+\s*$/.test(t)) { return ""; }
+                                    return t;
+                                } catch (e) { return ""; }
+                            });
+                            var i = [];
+                            e.forEach(function(e) {
+                                var t = e.match(/([\d,]+)/g);
+                                t && i.push(t.join("-"));
+                            });
+                            return i.join("|");
+                        },
+                        init: function() {
+                            if (d.URL.indexOf("__vwo_disable__") > -1) return;
+                            window.settings_timer = setTimeout(function() { _vwo_code.finish(); }, settings_tolerance);
+                            var e = d.createElement("style"),
+                                t = hide_element ? hide_element + "{" + hide_element_style + "}" : "",
+                                i = d.getElementsByTagName("head")[0];
+                            e.setAttribute("id", "_vis_opt_path_hides");
+                            vwoCodeEl && e.setAttribute("nonce", vwoCodeEl.nonce);
+                            e.setAttribute("type", "text/css");
+                            if (e.styleSheet) e.styleSheet.cssText = t;
+                            else e.appendChild(d.createTextNode(t));
+                            i.appendChild(e);
+                            var n = this.getCombinationCookie();
+                            this.load("https://dev.visualwebsiteoptimizer.com/j.php?a=" + account_id + "&u=" + encodeURIComponent(d.URL) + "&f=" + +is_spa + "&vn=" + version + (n ? "&c=" + n : ""));
+                            return settings_timer;
+                        }
+                    };
+            window._vwo_settings_timer = code.init();
+            return code;
+        })();
+        _vwo_pc_custom = { a: 100, t: 100 };
+        var jsVar = 1;
+        var jaVar = "false";
+        document.cookie = "firstName=abc";
+    }
+      }
+      window.startVwoSmartCode = startVwoSmartCode;
+      if (new URLSearchParams(window.location.search).get('case') !== 'altcha-first') {
+        startVwoSmartCode();
+      }
+    </script>
+    <!-- End VWO Async SmartCode -->
+</head>
+<body>
+    <div class="layout">
+        <aside class="panel">
+            <h2>Test against VWO</h2>
+            <a class="case-link" data-case="vwo-first" href="?case=vwo-first">1. VWO already running, then ALTCHA</a>
+            <a class="case-link" data-case="altcha-first" href="?case=altcha-first">2. ALTCHA first, then VWO</a>
+            <p style="margin-top:16px">Open this page on the site with the same <code>?id=</code> you use everywhere. Case 1 is the normal visit: SmartCode is already running. Case 2 is the customer failure: ALTCHA wraps <code>send</code> before SmartCode starts.</p>
+            <p>Hover <strong>APL</strong>. The link turns brown either way. The popup opens only if the glossary request actually leaves.</p>
+            <p>Add <code>&amp;dev</code>, <code>&amp;prod</code>, or <code>&amp;la5</code> to test that SmartCode build. Status codes and dedupe are covered by the SmartCode unit test, not by this page.</p>
+            <p><a id="home-link" href="index.html">Back to home</a></p>
+        </aside>
+
+        <main class="panel">
+            <h1>Glossary popup</h1>
+            <p id="case-title"></p>
+            <p class="article" id="article">
+                The staging note mentioned elevated
+                <a class="glossary-term" id="apl" href="#apl">APL</a>
+                levels in the treated group.
+            </p>
+            <div id="glossary-popup" hidden>
+                <strong>APL</strong>
+                <p id="glossary-body" style="margin:6px 0 0"></p>
+            </div>
+            <h2 style="margin-top:22px">ALTCHA widget</h2>
+            <p>The widget is the public ALTCHA component. The hook beside it is the WordPress interceptor: it saves the native <code>send</code> and replaces <code>XMLHttpRequest.prototype.send</code>. The glossary call is a GET to <code>glossary-apl.json</code> with the same <code>action</code> and <code>term</code> query that <code>admin-ajax.php</code> receives.</p>
+            <altcha-widget auto="off" challengeurl="glossary-apl.json"></altcha-widget>
+            <p style="margin-top:18px"><button id="hover-again" class="btn btn-dark" type="button">Hover APL again</button></p>
+        </main>
+
+        <aside class="panel">
+            <h2>Result</h2>
+            <p id="summary"></p>
+            <ul class="checks" id="checks"></ul>
+            <h2 style="margin-top:16px">What VWO did to XHR</h2>
+            <div id="events">Waiting for SmartCode…</div>
+        </aside>
+    </div>
+
+    <script>
+        (function () {
+            var params = new URLSearchParams(location.search);
+            var testCase = params.get('case') === 'altcha-first' ? 'altcha-first' : 'vwo-first';
+            var checks = [];
+            var altchaSend = null;
+            var sendBeforeAltcha = XMLHttpRequest.prototype.send;
+            var ctorBeforeAltcha = window.XMLHttpRequest;
+
+            document.querySelectorAll('.case-link').forEach(function (link) {
+                var next = new URLSearchParams(location.search);
+                next.set('case', link.getAttribute('data-case'));
+                link.href = '?' + next.toString();
+                if (link.getAttribute('data-case') === testCase) link.classList.add('active');
+            });
+            var homeParams = new URLSearchParams(location.search);
+            homeParams.delete('case');
+            var homeQuery = homeParams.toString();
+            document.getElementById('home-link').href = 'index.html' + (homeQuery ? '?' + homeQuery : '');
+
+            function installAltcha() {
+                if (XMLHttpRequest.prototype.__altchaSend) {
+                    altchaSend = XMLHttpRequest.prototype.__altchaSend;
+                    return;
+                }
+                var savedOpen = XMLHttpRequest.prototype.open;
+                var savedSend = XMLHttpRequest.prototype.send;
+                var savedSetHeader = XMLHttpRequest.prototype.setRequestHeader;
+
+                function altchaOpen(method, url) {
+                    this._method = String(method || 'GET').toUpperCase();
+                    this._url = String(url);
+                    return savedOpen.apply(this, arguments);
+                }
+
+                function altchaSetHeader(name, value) {
+                    this._headers = this._headers || [];
+                    this._headers.push(String(name) + ': ' + String(value));
+                    return savedSetHeader.apply(this, arguments);
+                }
+
+                function send(body) {
+                    var url = String(this._url || '');
+                    var gated = url.indexOf('glossary-apl.json') !== -1 || url.indexOf('admin-ajax.php') !== -1;
+                    if (!url || (gated && XMLHttpRequest.prototype.send !== send)) {
+                        window.__altchaBlocked = (window.__altchaBlocked || 0) + 1;
+                        return;
+                    }
+                    return savedSend.apply(this, arguments);
+                }
+
+                XMLHttpRequest.prototype.open = altchaOpen;
+                XMLHttpRequest.prototype.setRequestHeader = altchaSetHeader;
+                XMLHttpRequest.prototype.send = send;
+                XMLHttpRequest.prototype.__altchaSend = send;
+                altchaSend = send;
+            }
+
+            function vwoScriptNames() {
+                return performance.getEntriesByType('resource').filter(function (entry) {
+                    return /visualwebsiteoptimizer|wingify\.net/.test(entry.name);
+                }).map(function (entry) {
+                    return entry.name;
+                });
+            }
+
+            function whenVwoSettles(done) {
+                var lastCount = -1;
+                var stableFor = 0;
+                var waited = 0;
+                var timer = window.setInterval(function () {
+                    var count = vwoScriptNames().length;
+                    waited += 200;
+                    if (count > 0 && count === lastCount) stableFor += 200;
+                    else stableFor = 0;
+                    lastCount = count;
+                    if ((count > 0 && stableFor >= 800) || waited >= 5000) {
+                        window.clearInterval(timer);
+                        done(count > 0);
+                    }
+                }, 200);
+            }
+
+            function positionPopup(anchor) {
+                var popup = document.getElementById('glossary-popup');
+                var rect = anchor.getBoundingClientRect();
+                popup.style.left = (rect.left + window.scrollX) + 'px';
+                popup.style.top = (rect.bottom + window.scrollY + 8) + 'px';
+            }
+
+            function hoverGlossary() {
+                var term = document.getElementById('apl');
+                term.classList.add('is-hot');
+                positionPopup(term);
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', 'glossary-apl.json?action=cmtt_get_tooltip&term=APL');
+                xhr.onreadystatechange = function () {
+                    if (xhr.readyState === 4 && xhr.status >= 200 && xhr.status < 300) {
+                        var payload = {};
+                        try { payload = JSON.parse(xhr.responseText); } catch (e) { payload = {}; }
+                        document.getElementById('glossary-body').textContent = payload.definition || xhr.responseText;
+                        document.getElementById('glossary-popup').hidden = false;
+                    }
+                };
+                xhr.send();
+            }
+
+            function requestSeen() {
+                return performance.getEntriesByType('resource').some(function (entry) {
+                    return entry.initiatorType === 'xmlhttprequest' && entry.name.indexOf('action=cmtt_get_tooltip') !== -1;
+                });
+            }
+
+            function check(name, ok, detail) {
+                checks.push({ name: name, ok: !!ok, detail: detail || '' });
+            }
+
+            function finish(title, status) {
+                document.getElementById('case-title').textContent = title;
+                var summary = document.getElementById('summary');
+                var failed = checks.filter(function (item) { return !item.ok; });
+                summary.textContent = status === 'bug'
+                    ? 'Customer bug reproduced'
+                    : (failed.length ? failed.length + ' failed' : 'Popup opened with VWO running');
+                summary.className = status === 'pass' ? 'pass' : 'fail';
+                document.getElementById('checks').innerHTML = checks.map(function (item) {
+                    return '<li class="' + (item.ok ? 'pass' : 'fail') + '">' +
+                        (item.ok ? 'Pass' : 'Fail') + ' — ' + item.name +
+                        (item.detail ? ' (' + item.detail + ')' : '') + '</li>';
+                }).join('');
+                document.body.setAttribute('data-ready', 'true');
+                document.body.setAttribute('data-status', status);
+            }
+
+            document.getElementById('apl').addEventListener('mouseenter', hoverGlossary);
+            document.getElementById('hover-again').addEventListener('click', hoverGlossary);
+            document.getElementById('apl').addEventListener('click', function (event) { event.preventDefault(); });
+
+            function report(vwoLoaded) {
+                var names = vwoScriptNames();
+                var vwoReplacedSend = XMLHttpRequest.prototype.send !== sendBeforeAltcha && XMLHttpRequest.prototype.send !== altchaSend;
+                var vwoReplacedCtor = window.XMLHttpRequest !== ctorBeforeAltcha;
+                document.getElementById('events').textContent = [
+                    'VWO scripts:',
+                    names.length ? names.join('\n') : '(none)',
+                    '',
+                    'prototype.send is still ALTCHA: ' + (XMLHttpRequest.prototype.send === altchaSend),
+                    'VWO replaced XMLHttpRequest constructor: ' + vwoReplacedCtor,
+                    'ALTCHA blocked the glossary send: ' + (window.__altchaBlocked || 0)
+                ].join('\n');
+
+                check('VWO SmartCode loaded a script', vwoLoaded, names[0] || 'no VWO request');
+                check('link turned brown', document.getElementById('apl').classList.contains('is-hot'));
+
+                if (testCase === 'vwo-first') {
+                    check('glossary request left the page', requestSeen());
+                    check('popup opened while VWO was already running', document.getElementById('glossary-popup').hidden === false);
+                    finish(
+                        'VWO SmartCode started in the head, then ALTCHA wrapped send. This is a normal visit.',
+                        requestSeen() && !document.getElementById('glossary-popup').hidden ? 'pass' : 'fail'
+                    );
+                    return;
+                }
+
+                var popupOpened = document.getElementById('glossary-popup').hidden === false;
+                var sendStillAltcha = XMLHttpRequest.prototype.send === altchaSend;
+                check('ALTCHA wrapped send before VWO started', !!altchaSend);
+                check(
+                    sendStillAltcha ? 'VWO left prototype.send alone' : 'VWO replaced prototype.send',
+                    true,
+                    sendStillAltcha ? 'fixed SmartCode' : 'old SmartCode'
+                );
+                check(popupOpened ? 'popup opened' : 'popup stayed closed', true);
+                check(requestSeen() ? 'glossary request left the page' : 'glossary request did not leave', true);
+                finish(
+                    popupOpened
+                        ? 'ALTCHA ran first and the popup still opened. The SmartCode on this URL is not breaking the glossary request.'
+                        : 'ALTCHA ran first and the popup stayed closed. The SmartCode on this URL still breaks the glossary request.',
+                    popupOpened ? 'pass' : 'bug'
+                );
+            }
+
+            function afterReady(vwoLoaded) {
+                hoverGlossary();
+                window.setTimeout(function () { report(vwoLoaded); }, 500);
+            }
+
+            if (testCase === 'altcha-first') {
+                installAltcha();
+                sendBeforeAltcha = XMLHttpRequest.prototype.send;
+                window.startVwoSmartCode();
+                whenVwoSettles(afterReady);
+            } else {
+                whenVwoSettles(function (vwoLoaded) {
+                    sendBeforeAltcha = XMLHttpRequest.prototype.send;
+                    ctorBeforeAltcha = window.XMLHttpRequest;
+                    installAltcha();
+                    afterReady(vwoLoaded);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
