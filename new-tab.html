@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New tab - Atlas</title>
+    <link rel="icon" href="img/favicon.png" sizes="32x32" type="image/png">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <!-- Start VWO Async SmartCode -->
+    <script type="text/javascript" id="vwoCode">
+        // Function to get ID from URL
+        function getVWOAccountId() {
+            const params = new URLSearchParams(window.location.search);
+            const urlId = params.get('id');
+            const isSync = window.location.href.includes('sync');
+            
+            // If URL has an ID parameter, use that
+            if (urlId) {
+                return urlId;
+            }
+            // Default ID if none specified
+            return '814397';
+        }
+
+        
+      function shouldUseWingifyEdgeSmartCode() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.has('dev')) return false;
+        if (params.has('prod') || params.has('la5')) return true;
+        if (params.has('wingify')) return true;
+        for (const value of params.values()) {
+          if (value && value.indexOf('wingify.net') !== -1) return true;
+        }
+        return false;
+      }
+      function hasQueryFlag(name) {
+        return new URLSearchParams(window.location.search).has(name);
+      }
+      function getWingifyEdgeScriptUrl() {
+        var accountId = getVWOAccountId();
+        if (hasQueryFlag('prod')) {
+          return 'https://edge.wingify.net/tag/' + accountId + '.js';
+        }
+        if (hasQueryFlag('la5')) {
+          return 'https://edge.wingify.net/tags/' + accountId + '.js';
+        }
+        return 'https://edge.wingify.net/cloud-run-test/final/' + accountId + '.js';
+      }
+      function loadWingifyEdgeSmartCode() {
+        var script = document.createElement('script');
+        script.type = 'text/javascript';
+        script.src = getWingifyEdgeScriptUrl();
+        script.id = 'vwoCode';
+        script.referrerPolicy = 'no-referrer-when-downgrade';
+        document.head.appendChild(script);
+      }
+
+
+      function getDevSmartCodeScriptUrl() {
+        var accountId = getVWOAccountId();
+        if (hasQueryFlag('prod')) {
+          return 'https://dev.visualwebsiteoptimizer.com/tag/' + accountId + '.js';
+        }
+        if (hasQueryFlag('la5')) {
+          return 'https://dev.visualwebsiteoptimizer.com/tags/' + accountId + '.js';
+        }
+        return 'https://dev.visualwebsiteoptimizer.com/cloud-run-test/final/' + accountId + '.js';
+      }
+
+      function shouldUseDevSmartCode() {
+        return hasQueryFlag('dev');
+      }
+
+      function loadDevSmartCode() {
+        var script = document.createElement('script');
+        script.type = 'text/javascript';
+        script.src = getDevSmartCodeScriptUrl();
+        script.id = 'vwoCode';
+        script.referrerPolicy = 'no-referrer-when-downgrade';
+        document.head.appendChild(script);
+      }
+
+      if (shouldUseDevSmartCode()) {
+        loadDevSmartCode();
+      } else if (shouldUseWingifyEdgeSmartCode()) {
+        loadWingifyEdgeSmartCode();
+      } else if (window.location.href.includes('sync')) {
+            var script = document.createElement('script');
+            script.type = 'text/javascript';
+            script.src = 'https://dev.visualwebsiteoptimizer.com/lib/' + getVWOAccountId() + '.js';
+            script.id = 'vwoCode';
+            script.referrerPolicy = 'no-referrer-when-downgrade';
+            document.head.appendChild(script);
+
+            var anotherScript = document.createElement('script');
+            anotherScript.type = 'text/javascript';
+            anotherScript.src = 'path/to/your/other/script.js';
+            document.head.appendChild(anotherScript);
+        } else {
+            window._vwo_code = window._vwo_code || (function() {
+                var account_id = getVWOAccountId(),
+                    version = 1.5,
+                    settings_tolerance = 2000,
+                    library_tolerance = 2500,
+                    use_existing_jquery = false,
+                    is_spa = 1,
+                    hide_element = "body",
+                    hide_element_style = "opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important";
+
+                var f = false,
+                    d = document,
+                    vwoCodeEl = d.querySelector("#vwoCode"),
+                    code = {
+                        use_existing_jquery: function() { return use_existing_jquery; },
+                        library_tolerance: function() { return library_tolerance; },
+                        hide_element_style: function() { return "{" + hide_element_style + "}"; },
+                        finish: function() {
+                            if (!f) {
+                                f = true;
+                                var e = d.getElementById("_vis_opt_path_hides");
+                                if (e) e.parentNode.removeChild(e);
+                            }
+                        },
+                        finished: function() { return f; },
+                        load: function(e) {
+                            var t = d.createElement("script");
+                            t.fetchPriority = "high";
+                            t.src = e;
+                            t.type = "text/javascript";
+                            t.onerror = function() { _vwo_code.finish(); };
+                            d.getElementsByTagName("head")[0].appendChild(t);
+                        },
+                        getVersion: function() { return version; },
+                        getMatchedCookies: function(e) {
+                            var t = [];
+                            if (document.cookie) { t = document.cookie.match(e) || []; }
+                            return t;
+                        },
+                        getCombinationCookie: function() {
+                            var e = code.getMatchedCookies(/(?:^|;)\s?(_vis_opt_exp_\d+_combi=[^;$]*)/gi);
+                            e = e.map(function(e) {
+                                try {
+                                    var t = decodeURIComponent(e);
+                                    if (!/_vis_opt_exp_\d+_combi=(?:\d+,?)+\s*$/.test(t)) { return ""; }
+                                    return t;
+                                } catch (e) { return ""; }
+                            });
+                            var i = [];
+                            e.forEach(function(e) {
+                                var t = e.match(/([\d,]+)/g);
+                                t && i.push(t.join("-"));
+                            });
+                            return i.join("|");
+                        },
+                        init: function() {
+                            if (d.URL.indexOf("__vwo_disable__") > -1) return;
+                            window.settings_timer = setTimeout(function() { _vwo_code.finish(); }, settings_tolerance);
+                            var e = d.createElement("style"),
+                                t = hide_element ? hide_element + "{" + hide_element_style + "}" : "",
+                                i = d.getElementsByTagName("head")[0];
+                            e.setAttribute("id", "_vis_opt_path_hides");
+                            vwoCodeEl && e.setAttribute("nonce", vwoCodeEl.nonce);
+                            e.setAttribute("type", "text/css");
+                            if (e.styleSheet) e.styleSheet.cssText = t;
+                            else e.appendChild(d.createTextNode(t));
+                            i.appendChild(e);
+                            var n = this.getCombinationCookie();
+                            this.load("https://dev.visualwebsiteoptimizer.com/j.php?a=" + account_id + "&u=" + encodeURIComponent(d.URL) + "&f=" + +is_spa + "&vn=" + version + (n ? "&c=" + n : ""));
+                            return settings_timer;
+                        }
+                    };
+            window._vwo_settings_timer = code.init();
+            return code;
+        })();
+        _vwo_pc_custom = { a: 100, t: 100 };
+        var jsVar = 1;
+        var jaVar = "false";
+        document.cookie = "firstName=abc";
+    }
+    </script>
+    <!-- End VWO Async SmartCode -->
+</head>
+<body>
+    <nav class="navbar" style="background-color: #000000; padding: 10px 20px; position: sticky; top: 0; z-index: 1030;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; max-width: 100%; flex-wrap: wrap; gap: 8px;">
+            <a class="navbar-brand" href="index.html" style="color: #ffffff; font-size: 24px;" onclick="return preserveQueryParams(this)">Atlas</a>
+            <div style="display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end;">
+                <a href="index.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Home</a>
+                <a href="cars_page.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Cars</a>
+                <a href="products.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Products</a>
+                <a href="services.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Services</a>
+                <a href="adopted-style-sheets-static.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Adopted StyleSheets</a>
+                <a href="adopted-style-sheets-document-shadow.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Doc &amp; Shadow</a>
+                <a href="adopted-style-sheets-shadow.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Shadow DOM</a>
+                <a href="adopted-style-sheets-edge-cases.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Edge Cases</a>
+                <a href="adopted-style-sheets-rule-mutations.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Rule Mutations</a>
+                <a href="mutation-observer-attributes.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Mutation Observer</a>
+                <a href="xhr-altcha-glossary.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">XHR / ALTCHA</a>
+                <a id="new-tab-link" href="new-tab.html" class="btn btn-light" target="_blank" rel="noopener">New Tab</a>
+            </div>
+        </div>
+    </nav>
+    <main class="container" style="padding: 32px 16px;">
+        <h1>Opened in a new tab</h1>
+        <p>This page loaded the same VWO SmartCode as the rest of the site, using the query string from the tab that opened it.</p>
+        <p>Account id: <strong id="account-id"></strong></p>
+        <p>Query string: <code id="query-string"></code></p>
+    </main>
+    <script>
+        document.getElementById('account-id').textContent = getVWOAccountId();
+        document.getElementById('query-string').textContent = location.search || '(none)';
+        (function () {
+            var link = document.getElementById('new-tab-link');
+            if (!link) return;
+            var next = new URL(link.getAttribute('href'), window.location.href);
+            new URLSearchParams(window.location.search).forEach(function (value, key) {
+                if (!next.searchParams.has(key)) next.searchParams.set(key, value);
+            });
+            link.href = next.pathname.split('/').pop() + next.search;
+        })();
+        function preserveQueryParams(link) {
+            var currentParams = new URLSearchParams(window.location.search);
+            var href = link.getAttribute('href');
+            var newUrl = new URL(href, window.location.href);
+            currentParams.forEach(function (value, key) {
+                if (!newUrl.searchParams.has(key)) newUrl.searchParams.set(key, value);
+            });
+            window.location.href = newUrl.toString();
+            return false;
+        }
+    </script>
+</body>
+</html>

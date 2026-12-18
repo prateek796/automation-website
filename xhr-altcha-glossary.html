@@ -226,6 +226,7 @@
                 <a href="adopted-style-sheets-rule-mutations.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Rule Mutations</a>
                 <a href="mutation-observer-attributes.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Mutation Observer</a>
                 <a href="xhr-altcha-glossary.html" class="btn btn-light" onclick="return preserveQueryParams(this)">XHR / ALTCHA</a>
+                <a id="new-tab-link" href="new-tab.html" class="btn btn-outline-light" target="_blank" rel="noopener">New Tab</a>
             </div>
         </div>
     </nav>
@@ -299,6 +300,8 @@
             homeParams.delete('case');
             var homeQuery = homeParams.toString();
             document.getElementById('home-link').href = 'index.html' + (homeQuery ? '?' + homeQuery : '');
+            var newTabLink = document.getElementById('new-tab-link');
+            if (newTabLink) newTabLink.href = 'new-tab.html' + location.search;
 
             function installAltcha() {
                 if (XMLHttpRequest.prototype.__altchaSend) {

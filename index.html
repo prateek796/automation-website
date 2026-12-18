@@ -288,6 +288,7 @@
                 <a href="adopted-style-sheets-rule-mutations.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Rule Mutations</a>
                 <a href="mutation-observer-attributes.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">Mutation Observer</a>
                 <a href="xhr-altcha-glossary.html" class="btn btn-outline-light" onclick="return preserveQueryParams(this)">XHR / ALTCHA</a>
+                <a id="new-tab-link" href="new-tab.html" class="btn btn-outline-light" target="_blank" rel="noopener">New Tab</a>
             </div>
         </div>
     </nav>
@@ -1310,5 +1311,14 @@ function preserveQueryParams(link) {
     }
     return true;
 }
+(function () {
+    var link = document.getElementById('new-tab-link');
+    if (!link) return;
+    var next = new URL(link.getAttribute('href'), window.location.href);
+    new URLSearchParams(window.location.search).forEach(function (value, key) {
+        if (!next.searchParams.has(key)) next.searchParams.set(key, value);
+    });
+    link.href = next.pathname.split('/').pop() + next.search;
+})();
 </script>
 </html>
